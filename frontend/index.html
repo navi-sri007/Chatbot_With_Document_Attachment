@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatBot with Document Upload</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🤖 Document ChatBot</h1>
+        <p>
+          Ask general questions OR upload documents and ask questions about them
+        </p>
+      </header>
+
+      <div class="chat-area">
+        <div class="messages" id="messages">
+          <div class="message bot">
+            <strong>Bot:</strong> Hello! I can answer general questions OR you
+            can upload a document (PDF/TXT) and ask questions about it. Try
+            asking something or upload a file!
+          </div>
+        </div>
+
+        <div class="upload-section">
+          <h3>📄 Upload Document</h3>
+          <input type="file" id="fileInput" accept=".pdf,.txt" />
+          <input
+            type="text"
+            id="docQuestion"
+            placeholder="Optional: Ask a question about this document (e.g., 'What is the main topic?')"
+          />
+          <button id="uploadBtn">Upload & Ask</button>
+        </div>
+
+        <div class="input-area">
+          <input
+            type="text"
+            id="userInput"
+            placeholder="Type your message here..."
+            onkeypress="handleKeyPress(event)"
+          />
+          <button id="sendBtn">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
