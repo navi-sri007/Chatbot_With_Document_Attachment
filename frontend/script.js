@@ -35,19 +35,21 @@ async function apiCall(endpoint, options = {}) {
   return response;
 }
 
-// Function to add message to chat
 function addMessage(text, isUser = false) {
   const messagesDiv = document.getElementById("messages");
+
   const messageDiv = document.createElement("div");
   messageDiv.className = `message ${isUser ? "user" : "bot"}`;
 
-  const strong = document.createElement("strong");
-  strong.textContent = isUser ? "You:" : "Bot:";
+  // Convert markdown to HTML
+  const formattedText = marked.parse(text);
 
-  const textNode = document.createTextNode(` ${text}`);
-
-  messageDiv.appendChild(strong);
-  messageDiv.appendChild(textNode);
+  messageDiv.innerHTML = `
+    <strong>${isUser ? "You:" : "Bot:"}</strong>
+    <div class="message-content">
+      ${formattedText}
+    </div>
+  `;
 
   messagesDiv.appendChild(messageDiv);
   messagesDiv.scrollTop = messagesDiv.scrollHeight;

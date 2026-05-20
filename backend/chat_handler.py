@@ -75,7 +75,7 @@ Important rules:
                 response = self.client.chat.completions.create(
                     model=self.model,
                     messages=messages,
-                    max_tokens=500,
+                    max_tokens=1500,
                     temperature=0.7
                 )
                 
@@ -157,7 +157,7 @@ ANSWER:"""
                 response = self.client.chat.completions.create(
                     model=self.model,
                     messages=messages,
-                    max_tokens=600,
+                    max_tokens=1500,
                     temperature=0.3
                 )
                 
